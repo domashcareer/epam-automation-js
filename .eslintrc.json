@@ -2,7 +2,9 @@
     "env": {
         "commonjs": true,
         "es2021": true,
-        "node": true
+        "node": true,
+        "mocha": true,
+        "webdriverio/wdio": true
     },
     "extends": "airbnb-base",
     "parserOptions": {
@@ -14,5 +16,6 @@
         "prefer-arrow-callback": "off",
         "func-names": "off",
         "object-curly-newline": "off"
-    }
+    },
+    "plugins": ["wdio"]
 }
