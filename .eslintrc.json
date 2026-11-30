@@ -3,10 +3,9 @@
         "commonjs": true,
         "es2021": true,
         "node": true,
-        "mocha": true,
-        "webdriverio/wdio": true
+        "mocha": true
     },
-    "extends": "airbnb-base",
+    "extends": ["airbnb-base", "plugin:wdio/recommended"],
     "parserOptions": {
         "ecmaVersion": "latest"
     },
