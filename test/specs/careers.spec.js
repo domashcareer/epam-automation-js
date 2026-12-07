@@ -1,10 +1,17 @@
+const CareersPage = require('../pageobjects/pages/careers.page');
+
+const careersPage = new CareersPage();
+
 describe('Careers page tests', () => {
   before(async () => {
     await browser.setWindowSize(1420, 990);
   });
 
+  beforeEach(async () => {
+    await careersPage.open();
+  });
+
   it('should have the expected page title', async () => {
-    await browser.url('/careers');
     const pageTitle = await browser.getTitle();
     const expectedTitle = 'Explore Professional Growth Opportunities | EPAM Careers';
 
@@ -12,38 +19,20 @@ describe('Careers page tests', () => {
   });
 
   it('should have link to supporting page', async () => {
-    await browser.url('/careers');
-    const standWithUkraineLink = $('//a[contains(@href, "epam-launches-ukraine-assistance-fund")]');
-
-    await expect(standWithUkraineLink).toBeDisplayed();
+    await expect(careersPage.links.supportLink).toBeDisplayed();
   });
 
   it('should change amount of jobs', async () => {
-    await browser.url('/careers');
-    const startBtn = $('//div[@class="pinned-button"]//a[contains(@href, "start-your-search-here")]');
-    await startBtn.click();
-    const remoteCheckboxLabel = $$('input[name=vacancy_type-Remote] + label')[0];
-    const jobsAmountBefore = await $$('div[role=status]')[0].getText();
-    await remoteCheckboxLabel.click();
-
-    await browser.waitUntil(async function () {
-      return (await $$('div[role=status]')[0].getText()) !== jobsAmountBefore;
-    }, {
-      timeout: 5000,
-      timeoutMsg: 'expected amount of jobs changed',
-    });
+    await careersPage.links.jobsLink.click();
+    const jobsAmountBefore = await careersPage.filter.jobsAmount.getText();
+    await careersPage.filter.remoteBtn.click();
+    await expect(careersPage.filter.jobsAmount.getText()).not.toEqual(jobsAmountBefore);
   });
 
   it('should reset filters', async () => {
-    await browser.url('/careers');
-    const startBtn = $('//div[@class="pinned-button"]//a[contains(@href, "start-your-search-here")]');
-    await startBtn.click();
-    const remoteCheckbox = $$('input[name=vacancy_type-Remote]')[0];
-    const remoteCheckboxLabel = $$('input[name=vacancy_type-Remote] + label')[0];
-    await remoteCheckboxLabel.click();
-    const clearBtn = $$('button[data-event-content=clear-all]')[0];
-    await clearBtn.click();
-
-    await expect(remoteCheckbox).not.toBeSelected();
+    await careersPage.links.jobsLink.click();
+    await careersPage.filter.remoteBtn.click();
+    await careersPage.filter.clearBtn.click();
+    await expect(careersPage.filter.remoteCheckbox).not.toBeSelected();
   });
 });

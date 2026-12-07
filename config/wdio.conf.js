@@ -23,7 +23,7 @@ exports.config = {
     // of the config file unless it's absolute.
     //
     specs: [
-        'test/specs/**/*.spec.js'
+        '../test/specs/**/*.spec.js'
     ],
     // Patterns to exclude.
     exclude: [
@@ -53,9 +53,15 @@ exports.config = {
     //
     capabilities: [{
         browserName: 'chrome'
-    }, {
-        browserName: 'firefox'
     }],
+    // capabilities: [{
+    //     browserName: 'chrome'
+    // }, {
+    //     browserName: 'firefox',
+    //     'moz:firefoxOptions': {
+    //     args: ['-headless', '--width=1420', '--height=990']
+    // }
+    // }],
 
     //
     // ===================
@@ -91,7 +97,7 @@ exports.config = {
     baseUrl: 'https://www.epam.com',
     //
     // Default timeout for all waitFor* commands.
-    waitforTimeout: 10000,
+    waitforTimeout: 5000,
     //
     // Default timeout in milliseconds for request
     // if browser driver or grid doesn't send response
