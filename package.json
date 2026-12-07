@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test:home": "wdio run ./config/wdio.conf.js --spec ./features/home.feature",
+    "test:contact": "wdio run ./config/wdio.conf.js --spec ./features/contact.feature",
+    "test:careers": "wdio run ./config/wdio.conf.js --spec ./features/careers.feature",
     "wdio": "wdio run ./config/wdio.conf.js",
     "lint": "eslint ./ --fix"
   },
@@ -20,6 +22,9 @@
     "url": "https://github.com/domashcareer/epam-automation-js/issues"
   },
   "homepage": "https://github.com/domashcareer/epam-automation-js#readme",
+  "dependencies": {
+    "@wdio/cucumber-framework": "^10.2.0"
+  },
   "devDependencies": {
     "@wdio/cli": "^10.2.0",
     "@wdio/junit-reporter": "^10.2.0",

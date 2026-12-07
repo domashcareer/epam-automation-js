@@ -22,9 +22,7 @@ exports.config = {
     // The path of the spec files will be resolved relative from the directory of
     // of the config file unless it's absolute.
     //
-    specs: [
-        '../test/specs/**/*.spec.js'
-    ],
+    specs: ['../features/**/*.feature'],
     // Patterns to exclude.
     exclude: [
         // 'path/to/excluded/files'
@@ -123,7 +121,11 @@ exports.config = {
     //
     // Make sure you have the wdio adapter package for the specific framework installed
     // before running any tests.
-    framework: 'mocha',
+    framework: 'cucumber',
+    cucumberOpts: {
+        require: ['./features/step-definitions/**/*.js'],
+        timeout: 10000,
+    },
     
     //
     // The number of times to retry the entire specfile when it fails as a whole
